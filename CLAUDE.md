@@ -53,8 +53,10 @@ fixes have been Windows-specific.
 - Conventional Commits with optional scope: `feat:`, `fix(thumb):`, `test(watch):`,
   `docs:`, `ci:`, `chore:`, `style:`.
 - Every error is checked or explicitly discarded (`_ =`); the linters enforce this.
-- Releases: push a `v*` tag; GoReleaser publishes binaries, a multi-arch GHCR image,
-  a Homebrew cask to `tkabala/homebrew-tap` and a Scoop manifest to `tkabala/scoop-bucket`
+- Releases: push an annotated `v*` tag whose message is a title, a blank line and a written
+  summary of the major changes, including any CVEs fixed in kropka; the summary opens the
+  release notes and the workflow fails without it. GoReleaser
+  publishes binaries, a multi-arch GHCR image, a Homebrew cask to `tkabala/homebrew-tap` and a Scoop manifest to `tkabala/scoop-bucket`
   (both need the `PACKAGE_REPOS_TOKEN` secret, a fine-grained PAT with write access to them).
   Archives get syft SBOMs; checksums and the image are signed keylessly with cosign and
   get `actions/attest` provenance (README "Verifying a release"). `main.version` is set via

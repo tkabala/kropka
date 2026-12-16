@@ -20,6 +20,16 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      # The tag's message is the summary at the top of the release notes. A
+      # lightweight tag would put the last commit's message there instead.
+      - name: Check that the tag has a summary
+        run: |
+          ref="refs/tags/$GITHUB_REF_NAME"
+          git fetch --force origin "$ref:$ref" # checkout can leave the bare commit
+          if [ "$(git cat-file -t "$ref")" != tag ] || [ -z "$(git for-each-ref --format='%(contents:body)' "$ref")" ]; then
+            echo "::error::$GITHUB_REF_NAME needs an annotated tag whose message has a title, a blank line and a summary"
+            exit 1
+          fi
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable

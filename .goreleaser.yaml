@@ -88,6 +88,11 @@ scoops:
     license: MIT
     skip_upload: auto
 
+# The notes open with the annotated tag's message: a written summary of the
+# release (its first line is only the title). The commit list follows.
+release:
+  header: "{{ .TagBody }}"
+
 changelog:
   sort: asc
   filters:
