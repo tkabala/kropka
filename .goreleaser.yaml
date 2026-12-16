@@ -72,9 +72,9 @@ homebrew_casks:
       post:
         # The binary isn't signed or notarized, so without this Gatekeeper
         # refuses to run it.
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/kropka"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/kropka"]
           end
 
 scoops:
