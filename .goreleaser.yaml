@@ -92,6 +92,9 @@ scoops:
 # release (its first line is only the title). The commit list follows.
 release:
   header: "{{ .TagBody }}"
+  # The workflow attaches the provenance and then publishes the release:
+  # once published, an immutable release takes no more assets.
+  draft: true
 
 changelog:
   sort: asc

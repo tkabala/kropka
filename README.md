@@ -169,6 +169,10 @@ gh attestation verify kropka_0.1.3_linux_amd64.tar.gz --repo tkabala/kropka
 gh attestation verify oci://ghcr.io/tkabala/kropka:0.1.3 --repo tkabala/kropka
 ```
 
+Releases after v0.2.1 also attach the archives' provenance bundle as
+`kropka_<version>.intoto.jsonl`, for checking offline with
+`gh attestation verify <archive> --repo tkabala/kropka --bundle kropka_<version>.intoto.jsonl`.
+
 With [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), check the
 signed `checksums.txt`, then the archives against it:
 
